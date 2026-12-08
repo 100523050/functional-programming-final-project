@@ -315,7 +315,9 @@ deleteEvents descriptors agenda =
 
 -- hasValidDate checks if the input contains a valid date (since it is optional as per the statement)
 hasValidDate :: Maybe Date -> Bool
-hasValidDate (Just (ValidDate _ _ _ _)) = True -- A date is valid if it is of ValidDate type and not Nothing
+-- A date is valid if it is of ValidDate type (not Nothing nor InvalidDate) and the day exists
+-- in its month (e.g. 31 February is not valid; leap years are ignored, so February has 28 days)
+hasValidDate (Just (ValidDate d m y _)) = d >= 1 && d <= daysInMonth m && y >= 1
 hasValidDate _ = False
 -- Note that Nothing is also considered as not having a valid date (although it is not InvalidDate)
 
